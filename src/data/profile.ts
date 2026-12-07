@@ -46,12 +46,12 @@ export interface ProfileData {
 }
 
 export const profile: ProfileData = {
-  username: "dev-krish-xyz",
-  avatarUrl: "https://github.com/dev-krish-xyz.png",
+  username: "krishgx",
+  avatarUrl: "https://github.com/krishgx.png",
   sections: [
     {
       kind: "fields",
-      heading: "dev-krish-xyz@github",
+      heading: "krishgx@github",
       fields: [
         { key: "Role", value: "Full-Stack AI Engineer" },
         { key: "Location", value: "India" },
@@ -88,7 +88,7 @@ export const profile: ProfileData = {
       heading: "- Contact",
       fields: [
         { key: "Website", value: "https://krishx.dev" },
-        { key: "GitHub", value: "https://github.com/dev-krish-xyz" },
+        { key: "GitHub", value: "https://github.com/krishgx" },
         { key: "Twitter", value: "https://x.com/krishdotdev" },
         { key: "LinkedIn", value: "https://linkedin.com/in/kalpatarubehera/" },
       ],
