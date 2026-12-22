@@ -29,6 +29,8 @@ ProfileData ─▶ buildCard ─▶ resolveLines ─▶ layoutDocument ─▶ Sv
 | --- | --- |
 | `src/config/theme.ts` | All colours, fonts, spacing, sizes. No magic numbers elsewhere. |
 | `src/data/profile.ts` | The displayed content, free of presentation. |
+| `src/github/client.ts` | GitHub REST requests: headers, status checks, pagination. |
+| `src/github/code.ts` | Count source lines in the user's own commits. |
 | `src/github/api.ts` | Fetch live stats + avatar; merge stats into the data. |
 | `src/image/mosaic.ts` | Downsample the avatar to an N×N colour grid. |
 | `src/layout/inline.ts` | Character-grid inline layout: spans, flexible fills, sizing. |
@@ -54,6 +56,10 @@ ProfileData ─▶ buildCard ─▶ resolveLines ─▶ layoutDocument ─▶ Sv
   the static data and the avatar falls back to a local cache, so a run never
   hard-fails.
 
+- **Every stat is live.** Commits come from GitHub's commit search.
+  Lines of code are measured with git from the user's own commits in non-fork repositories, counting source files only.
+  Lockfiles, committed dependencies, build output and data files are skipped because they would swamp the real number.
+
 ## Usage
 
 ```bash
@@ -64,6 +70,9 @@ npm run typecheck
 
 `GITHUB_TOKEN` is optional locally; the scheduled workflow
 (`.github/workflows/generate-profile.yml`) provides one and commits the result.
+
+By default repos, commits and lines of code cover public repositories only.
+To include private ones, add a `PROFILE_TOKEN` repository secret holding a personal access token with read access to your repositories' contents.
 
 ## Tuning the look
 

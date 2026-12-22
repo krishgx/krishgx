@@ -33,10 +33,14 @@ async function loadAvatar(url: string): Promise<Buffer> {
 }
 
 async function main(): Promise<void> {
-  const token = process.env.GITHUB_TOKEN;
+  // Unset secrets reach CI as empty strings, so treat those as missing.
+  const credentials = {
+    token: process.env.GITHUB_TOKEN || undefined,
+    ownerToken: process.env.PROFILE_TOKEN || undefined,
+  };
 
   const [live, avatarBytes] = await Promise.all([
-    fetchStats(profile.username, token),
+    fetchStats(profile.username, credentials),
     loadAvatar(profile.avatarUrl),
   ]);
 
@@ -48,7 +52,7 @@ async function main(): Promise<void> {
   await writeFile(OUTPUT_PATH, svg);
 
   console.log(
-    `Wrote ${OUTPUT_PATH} — repos=${live.repos ?? "?"} stars=${live.stars ?? "?"} followers=${live.followers ?? "?"}`,
+    `Wrote ${OUTPUT_PATH} — repos=${live.repos ?? "?"} stars=${live.stars ?? "?"} followers=${live.followers ?? "?"} commits=${live.commits ?? "?"} code=${live.code ? `+${live.code.additions}/-${live.code.deletions}` : "?"}`,
   );
 }
 

@@ -17,9 +17,12 @@ import { fill, span, type Line } from "../layout/inline.js";
  */
 const NB = " ";
 
+/** Shortest dotted leader that still reads as one. */
+const MIN_LEADER = 3;
+
 /** A single space + dotted leader + trailing space, in leader colour. */
-function dottedLeader(weight = 1) {
-  return [span(NB, "leader"), fill(".", "leader", weight, 3), span(NB, "leader")];
+function dottedLeader(min = MIN_LEADER) {
+  return [span(NB, "leader"), fill(".", "leader", 1, min), span(NB, "leader")];
 }
 
 /**
@@ -44,25 +47,35 @@ export function fieldLine(key: string, value: string): Line {
   };
 }
 
-/** Two-up stat row: `• A:: … n | B:: … m`, each half self-aligning. */
-export function statPairLine(
-  k1: string,
-  v1: string,
-  k2: string,
-  v2: string,
-): Line {
-  return {
+/** One half of a two-up stat row. */
+export interface Stat {
+  key: string;
+  value: string;
+}
+
+/**
+ * Two-up stat rows: `• A:: … n | B:: … m`. Rows are built together so each half
+ * is equally wide in every row, which keeps the `|` dividers in one column.
+ */
+export function statPairLines(pairs: readonly (readonly [Stat, Stat])[]): Line[] {
+  const textWidth = (s: Stat) => s.key.length + s.value.length;
+  const left = Math.max(...pairs.map(([a]) => textWidth(a)));
+  const right = Math.max(...pairs.map(([, b]) => textWidth(b)));
+
+  const half = (s: Stat, width: number) => [
+    span(`${s.key}::`, "key"),
+    ...dottedLeader(MIN_LEADER + width - textWidth(s)),
+    span(s.value, "value"),
+  ];
+
+  return pairs.map(([a, b]) => ({
     segments: [
       span(`•${NB}`, "key"),
-      span(`${k1}::`, "key"),
-      ...dottedLeader(),
-      span(v1, "value"),
+      ...half(a, left),
       span(`${NB}|${NB}`, "leader"),
-      span(`${k2}::`, "key"),
-      ...dottedLeader(),
-      span(v2, "value"),
+      ...half(b, right),
     ],
-  };
+  }));
 }
 
 /** Lines-of-code row with coloured additions/deletions pinned to the right. */

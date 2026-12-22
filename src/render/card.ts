@@ -12,7 +12,7 @@ import {
   fieldLine,
   headingLine,
   linesOfCodeLine,
-  statPairLine,
+  statPairLines,
 } from "./components.js";
 
 function sectionLines(section: Section): Line[] {
@@ -21,9 +21,7 @@ function sectionLines(section: Section): Line[] {
   if (section.kind === "fields") {
     for (const f of section.fields) lines.push(fieldLine(f.key, f.value));
   } else {
-    for (const [a, b] of section.pairs) {
-      lines.push(statPairLine(a.key, a.value, b.key, b.value));
-    }
+    lines.push(...statPairLines(section.pairs));
     const { total, additions, deletions } = section.linesOfCode;
     lines.push(linesOfCodeLine(total, additions, deletions));
   }

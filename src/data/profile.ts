@@ -96,20 +96,21 @@ export const profile: ProfileData = {
     {
       kind: "stats",
       heading: "- GitHub Stats",
+      // Fallbacks only: every value here is replaced with live data on each run.
       pairs: [
         [
-          { key: "Repos", value: "28" },
-          { key: "Stars", value: "48" },
+          { key: "Repos", value: "64" },
+          { key: "Stars", value: "147" },
         ],
         [
-          { key: "Commits", value: "1,400" },
-          { key: "Followers", value: "103" },
+          { key: "Commits", value: "1,106" },
+          { key: "Followers", value: "109" },
         ],
       ],
       linesOfCode: {
-        total: "60,800",
-        additions: "72,960",
-        deletions: "12,160",
+        total: "674,366",
+        additions: "790,656",
+        deletions: "116,290",
       },
     },
   ],
