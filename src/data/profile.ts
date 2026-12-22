@@ -55,7 +55,7 @@ export const profile: ProfileData = {
       fields: [
         { key: "Role", value: "Full-Stack AI Engineer" },
         { key: "Location", value: "India" },
-        { key: "Building", value: "LeadPilot" },
+        { key: "Building", value: "firstwright" },
         { key: "Focus", value: "AI Automation, Full-Stack Apps, SaaS" },
         { key: "Mission", value: "Building AI products that automate work." },
       ],
@@ -76,7 +76,7 @@ export const profile: ProfileData = {
       kind: "fields",
       heading: "- Current",
       fields: [
-        { key: "Building", value: "LeadPilot" },
+        { key: "Building", value: "firstwright" },
         {
           key: "Learning & Interests",
           value: "Agentic AI, Open Source, AI Automation",
